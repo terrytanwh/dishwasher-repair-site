@@ -1,37 +1,16 @@
-const reasons = [
-  {
-    title: "Nationwide Reach",
-    description:
-      "From Kuala Lumpur to Kuching and Kota Kinabalu, we support commercial kitchens across Malaysia.",
-  },
-  {
-    title: "Experienced Technicians",
-    description:
-      "Our team is trained on major commercial dishwasher brands and troubleshoots issues fast.",
-  },
-  {
-    title: "Minimal Downtime",
-    description:
-      "We know a broken dishwasher stops service. We prioritize quick response and same-visit fixes where possible.",
-  },
-  {
-    title: "Transparent Pricing",
-    description:
-      "Clear quotes before work begins, with no hidden charges on parts or labour.",
-  },
-];
+import type { Dictionary } from "@/lib/dictionaries";
 
-export default function WhyUs() {
+export default function WhyUs({ dict }: { dict: Dictionary }) {
   return (
     <section id="why-us" className="mx-auto max-w-6xl px-6 py-20">
       <div className="mb-12 max-w-2xl">
         <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Why Choose Us
+          {dict.whyUs.heading}
         </h2>
       </div>
 
       <div className="grid gap-8 sm:grid-cols-2">
-        {reasons.map((reason) => (
+        {dict.whyUs.items.map((reason) => (
           <div key={reason.title} className="flex gap-4">
             <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-sky-700 text-sm font-bold text-white">
               {reason.title.charAt(0)}
